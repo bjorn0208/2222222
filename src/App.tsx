@@ -58,7 +58,7 @@ export default function App() {
     setProgress(updated);
     saveProgress(updated);
 
-    // Check if user completed all 8 modules
+    // Check if user completed all modules
     const allDone = MODULES.every((m) => updated.completed[m.num]);
     if (allDone && !showCertificate) {
       setTimeout(() => setShowCertificate(true), 800);
@@ -107,14 +107,16 @@ export default function App() {
         />
       )}
 
-      {/* Main Content Area */}
+      {/* Main Content Area with Universal Sticky Global Header */}
       <div className="flex flex-1 flex-col overflow-x-hidden">
-        {/* Mobile Header */}
         <Header
           isMobileOpen={isMobileOpen}
           onToggleMobile={() => setIsMobileOpen(!isMobileOpen)}
           progress={progress}
           onOpenCertificate={() => setShowCertificate(true)}
+          currentView={currentView}
+          currentModuleNum={currentModuleNum}
+          onToggleSound={handleToggleSound}
         />
 
         <main id="main-content" className="flex-1 px-4 py-6 sm:px-8 sm:py-10">

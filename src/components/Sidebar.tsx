@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Check, Volume2, VolumeX, Award, RotateCcw } from 'lucide-react';
+import { Home, Check, Volume2, VolumeX, Award, RotateCcw, Layout, FileCode, Layers, Cpu } from 'lucide-react';
 import { MODULES } from '../data/courseData';
 import { CourseProgress } from '../types';
 import { playTone } from '../utils/sound';
@@ -42,13 +42,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       }`}
     >
       {/* Brand Header */}
-      <div className="border-b border-[rgba(234,230,218,0.09)] p-6">
+      <div className="border-b border-[rgba(234,230,218,0.09)] p-5">
         <div className="flex items-center justify-between">
           <div>
             <div className="font-display text-base font-bold tracking-[0.14em] uppercase text-[#c9a227]">
               JS do Zero
             </div>
-            <div className="text-xs text-[#9c988c]">curso interativo moderno</div>
+            <div className="text-[11px] text-[#9c988c]">HTML, CSS & JavaScript Moderno</div>
           </div>
           {isAllDone && (
             <button
@@ -63,7 +63,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Progress bar */}
-        <div className="mt-4">
+        <div className="mt-3.5">
           <div className="flex items-center justify-between text-[11px] font-mono text-[#9c988c]">
             <span>Progresso da Trilha</span>
             <span className="font-semibold text-[#eae6da]">{completedCount}/{totalModules} ({progressPercent}%)</span>
@@ -78,7 +78,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Module Navigation List */}
-      <div className="flex-1 overflow-y-auto px-3 py-4">
+      <div className="flex-1 overflow-y-auto px-3 py-3">
         <div className="space-y-1">
           {/* Home Nav Item */}
           <button
@@ -106,10 +106,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </button>
 
           <div className="my-2 border-t border-[rgba(234,230,218,0.06)] px-2 pt-2 text-[10px] font-mono uppercase tracking-wider text-[#5f5d57]">
-            Módulos Práticos
+            Trilha de Aprendizado ({totalModules} Módulos)
           </div>
 
-          {/* Modules 1 to 8 */}
+          {/* Module Links with Category Badges */}
           {MODULES.map((m) => {
             const isDone = !!progress.completed[m.num];
             const isActive = currentView === 'module' && currentModuleNum === m.num;
@@ -121,17 +121,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 id={`nav-mod-btn-${m.num}`}
                 onClick={() => {
                   onSelectModule(m.num);
-                  playTone(440 + m.num * 20, 0.04);
+                  playTone(440 + m.num * 15, 0.04);
                 }}
-                className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs font-medium transition ${
+                className={`group flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium transition ${
                   isActive
                     ? 'bg-[#c9a227]/15 text-[#e2c158] shadow-sm'
                     : 'text-[#9c988c] hover:bg-white/[0.04] hover:text-[#eae6da]'
                 }`}
               >
-                <div className="flex items-center gap-3 overflow-hidden">
+                <div className="flex items-center gap-2.5 overflow-hidden">
                   <div
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-display font-semibold transition ${
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-display font-semibold transition ${
                       isDone
                         ? 'border-[#c9a227] bg-[#c9a227] text-[#0c0d11]'
                         : isActive
@@ -146,15 +146,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </div>
                 </div>
 
-                {score && (
-                  <span
-                    className={`ml-2 shrink-0 font-mono text-[10px] ${
-                      isDone ? 'text-[#c9a227]' : 'text-[#5f5d57]'
-                    }`}
-                  >
-                    {score}
-                  </span>
-                )}
+                <div className="ml-2 flex items-center gap-1.5 shrink-0">
+                  {m.category && (
+                    <span className={`rounded px-1.5 py-0.5 text-[9px] font-mono uppercase ${
+                      m.category === 'HTML' ? 'bg-orange-500/20 text-orange-400' :
+                      m.category === 'CSS' ? 'bg-blue-500/20 text-blue-400' :
+                      m.category === 'DOM' ? 'bg-purple-500/20 text-purple-400' :
+                      m.category === 'REACT' ? 'bg-cyan-500/20 text-cyan-400' :
+                      'bg-[#c9a227]/15 text-[#c9a227]'
+                    }`}>
+                      {m.category}
+                    </span>
+                  )}
+                  {score && (
+                    <span
+                      className={`font-mono text-[10px] ${
+                        isDone ? 'text-[#c9a227]' : 'text-[#5f5d57]'
+                      }`}
+                    >
+                      {score}
+                    </span>
+                  )}
+                </div>
               </button>
             );
           })}

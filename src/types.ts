@@ -9,6 +9,7 @@ export interface PracticeItem {
   task: string;
   solution: string;
   starterCode?: string;
+  hints?: string[];
 }
 
 export interface QuizQuestion {
@@ -23,6 +24,7 @@ export interface ModuleData {
   num: number;
   title: string;
   subtitle: string;
+  category?: 'HTML' | 'CSS' | 'DOM' | 'JS' | 'REACT';
   sections: Section[];
   practice?: PracticeItem[];
   quiz: QuizQuestion[];

@@ -21,6 +21,11 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
     year: 'numeric'
   });
 
+  const totalModules = MODULES.length;
+  const completedCount = Object.keys(progress.completed).filter(
+    (k) => progress.completed[Number(k)]
+  ).length;
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c0d11]/85 p-4 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-[#c9a227]/40 bg-[#15171e] p-6 shadow-2xl sm:p-8">
@@ -48,11 +53,11 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           </div>
 
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#c9a227]">
-            Certificado de Conclusão
+            Certificado de Excelência & Conclusão
           </span>
 
           <h2 className="mt-2 font-display text-2xl font-bold text-[#eae6da] sm:text-3xl">
-            JavaScript do Zero ao Código Real
+            Desenvolvimento Web & JavaScript do Zero
           </h2>
 
           <p className="mt-4 text-xs text-[#9c988c]">
@@ -75,20 +80,20 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           </div>
 
           <p className="mx-auto max-w-lg text-xs leading-relaxed text-[#9c988c]">
-            Concluiu com êxito os 8 módulos práticos do curso, dominando variáveis, condicionais,
-            estruturas de dados e loops (map, filter), funções modernas, destructuring, spread,
-            operações assíncronas (async/await, fetch), arquitetura de módulos ES e integração de JSX
-            no React.
+            Concluiu com êxito todos os {totalModules} módulos práticos do curso, dominando HTML5 Semântico,
+            estilização moderna com CSS3 (Box Model, Flexbox e Grid), manipulação do DOM e eventos,
+            fundamentos de JavaScript, métodos funcionais de array (.map, .filter, .reduce), funções,
+            destructuring, spread, requisições assíncronas (async/await, fetch), arquitetura modular ES e JSX no React.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2 border-t border-[rgba(234,230,218,0.08)] pt-4 text-[10px] font-mono text-[#5f5d57]">
             <span className="inline-flex items-center gap-1 text-[#c9a227]">
-              <CheckCircle className="h-3 w-3" /> 8/8 Módulos Aprovados
+              <CheckCircle className="h-3 w-3" /> {completedCount}/{totalModules} Módulos Aprovados
             </span>
             <span>•</span>
             <span>Emitido em: {today}</span>
             <span>•</span>
-            <span className="text-[#e2c158]">Google AI Studio Interactive Edition</span>
+            <span className="text-[#e2c158]">JS do Zero Interactive Academy</span>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 {
   "name": "JavaScript do Zero — Curso Interativo",
-  "description": "Curso interativo de JavaScript focado em capacitar a leitura e escrita de código moderno com quizzes, playground em tempo real e explicador de código com IA.",
+  "description": "Curso interativo de HTML5, CSS3 e JavaScript moderno com barra de progresso global, playground com sistema inteligente de dicas por inatividade, quizzes e certificado de conclusão.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
