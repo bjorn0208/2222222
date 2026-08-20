@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ink: #0c0d11;
+    --ink-raised: #15171e;
+    --ink-raised-2: #1c1f28;
+    --glass-border: rgba(234, 230, 218, 0.09);
+    --parchment: #eae6da;
+    --parchment-dim: #9c988c;
+    --parchment-faint: #5f5d57;
+    --gold: #c9a227;
+    --gold-bright: #e2c158;
+    --gold-wash: rgba(201, 162, 39, 0.12);
+    --gold-wash-strong: rgba(201, 162, 39, 0.22);
+    --oxblood: #c1544a;
+    --oxblood-wash: rgba(193, 84, 74, 0.14);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(201, 162, 39, 0.07), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(193, 84, 74, 0.05), transparent 55%),
+      var(--ink);
+    color: var(--parchment);
+    font-family: var(--font-body);
+    min-height: 100vh;
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Custom scrollbar for dark aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(12, 13, 17, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(234, 230, 218, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 162, 39, 0.4);
+}
+
